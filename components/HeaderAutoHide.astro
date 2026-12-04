@@ -1,0 +1,87 @@
+---
+/**
+ * <HeaderAutoHide />: on a phone, the header and the "On this page" bar slide away while the
+ * reader scrolls down and come back on any scroll up, as mobile browsers do with their own
+ * toolbars. It renders no markup: Search.astro includes it, so every site using that override
+ * gets it. Desktop and tablet widths (50rem and up) keep the fixed header.
+ *
+ * Both stay visible near the top of the page, while the menu or the "On this page" list is open,
+ * and while a key press has focused something in the header (a tap on a header button does not
+ * pin it).
+ */
+---
+
+<script>
+	const root = document.documentElement;
+	const phone = matchMedia("(max-width: 49.99rem)");
+	// Pixels of travel in one direction before the header changes state, so a finger resting
+	// on the screen or a slow drift does not make it flicker.
+	const SLACK = 8;
+	let anchor = Math.max(0, scrollY);
+	let queued = false;
+
+	const header = () => document.querySelector<HTMLElement>(".page > .header");
+	const pinned = () => {
+		const bar = header();
+		return (
+			!phone.matches ||
+			document.body.hasAttribute("data-mobile-menu-expanded") ||
+			Boolean(document.querySelector("mobile-starlight-toc details[open]")) ||
+			Boolean(bar?.querySelector(":focus-visible"))
+		);
+	};
+	const setHidden = (hidden: boolean) => root.toggleAttribute("data-kz-header-hidden", hidden);
+
+	const update = () => {
+		queued = false;
+		// Clamp to the scrollable range: iOS rubber-banding past either end reports scroll
+		// positions that would read as a direction change.
+		const max = document.documentElement.scrollHeight - innerHeight;
+		const y = Math.min(Math.max(0, scrollY), Math.max(0, max));
+		const top = header()?.offsetHeight ?? 0;
+		if (y <= top || pinned()) {
+			setHidden(false);
+			anchor = y;
+			return;
+		}
+		const travel = y - anchor;
+		if (travel > SLACK) setHidden(true);
+		else if (travel < -SLACK) setHidden(false);
+		else return;
+		anchor = y;
+	};
+	const schedule = () => {
+		if (queued) return;
+		queued = true;
+		requestAnimationFrame(update);
+	};
+
+	addEventListener("scroll", schedule, { passive: true });
+	phone.addEventListener("change", schedule);
+	document.addEventListener("focusin", schedule);
+	document.addEventListener("toggle", schedule, true);
+	new MutationObserver(schedule).observe(document.body, { attributeFilter: ["data-mobile-menu-expanded"] });
+</script>
+
+<style is:global>
+	@media (max-width: 49.99rem) {
+		.page > .header,
+		starlight-menu-button button,
+		mobile-starlight-toc nav {
+			transition: transform 0.2s ease;
+		}
+		/* Starlight fixes the menu button on its own, over the header, so it moves too. */
+		:root[data-kz-header-hidden] .page > .header,
+		:root[data-kz-header-hidden] starlight-menu-button button,
+		:root[data-kz-header-hidden] mobile-starlight-toc nav {
+			transform: translateY(calc(-1 * var(--sl-nav-height)));
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.page > .header,
+		starlight-menu-button button,
+		mobile-starlight-toc nav {
+			transition: none;
+		}
+	}
+</style>

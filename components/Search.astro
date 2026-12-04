@@ -3,10 +3,14 @@
  * Search override: Starlight's own search, followed by the reading text size toggle. On a phone
  * Starlight's header shows only the search and menu buttons, so this is where the toggle can stay
  * visible there; the toggle hides itself at 50rem and up, where it sits beside the theme selector.
+ * Every site renders this override in its header, so it also carries the phone header's
+ * hide-on-scroll behavior (HeaderAutoHide.astro).
  */
 import Default from "@astrojs/starlight/components/Search.astro";
+import HeaderAutoHide from "./HeaderAutoHide.astro";
 import TextSizeToggle from "./TextSizeToggle.astro";
 ---
 
 <Default {...Astro.props} />
 <TextSizeToggle placement="search" />
+<HeaderAutoHide />

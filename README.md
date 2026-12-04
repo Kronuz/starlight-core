@@ -8,6 +8,7 @@ The package supplies the common reading controls, code and diagram rendering,
 and blog or docs style preset. Sites pin the package to one Git commit.
 
 Use `@kronuz/starlight-core/components/Search.astro` and similar package paths
-in Starlight's `components` map. Add either
+in Starlight's `components` map. The `Search` override also carries the phone
+header that slides away on scroll down and returns on scroll up. Add either
 `@kronuz/starlight-core/styles/blog.css` or
 `@kronuz/starlight-core/styles/docs.css` to `customCss`.
