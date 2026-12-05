@@ -17,3 +17,9 @@ Public commits use `Germán Méndez Bravo <german.mb@gmail.com>` on `main`.
 Do not add AI attribution. Commit messages have an imperative subject and a
 short, wrapped body. Build and browser tests run under `quiet light` after
 `quiet check` on the shared development machine.
+
+Image zoom: on a desktop pointer, every content image the modal can show at least 15%
+larger opens in it, including a screenshot already shown at its natural size (scaled up to
+fit, by a whole factor with sharp pixels when 2x fits). Linked images, snippets, code and
+`.not-content` are left alone. The rule lives in `lib/imageZoom.mjs`; change it there and
+keep `node --test test/*.test.mjs` passing (the `test` workflow runs it on every push).
