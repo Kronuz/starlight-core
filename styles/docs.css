@@ -553,6 +553,11 @@ html.snippet-no-lines .snippet-code pre.shiki .line::before {
 }
 .snippet-copy.is-copied::before { opacity: 1; }
 
+/* A pointer passing over code does not flash Copy: it fades in after a short hover, and leaves
+   at once. */
+@media (hover: hover) {
+	.expressive-code .frame:hover .copy button:not(:hover) { transition-delay: 0.35s; }
+}
 /* Touch screens reveal Copy when the code is tapped. Keyboard focus still
    exposes it, and mouse hover keeps Expressive Code's native behavior. */
 @media (hover: none) {
@@ -1628,8 +1633,7 @@ figure.diagram .diagram-dark {
 }
 
 /* Image zoom (ImageZoom.astro): on a desktop pointer, a content image or D2 diagram that would
-   show meaningfully larger opens in a modal: at its natural size, or scaled up to fit the window
-   when it is already shown that large. The zoom-in cursor marks
+   opens in a modal, whole and fitted to the window. The zoom-in cursor marks
    exactly those images. The image sits on the page background so a transparent diagram stays
    readable over the dark backdrop. */
 @media (hover: hover) and (pointer: fine) {

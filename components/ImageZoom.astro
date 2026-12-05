@@ -2,12 +2,10 @@
 /**
  * <ImageZoom /> — click an image or a D2 diagram in the content to see it larger, in a modal
  * over the page; a click anywhere or Escape closes it. Desktop only (a hover-capable fine
- * pointer): on a touch screen, pinch-to-zoom already does this. An image opens only when the
- * modal would show it meaningfully larger; lib/imageZoom.mjs holds that rule and its tests pin
- * it. A vector (SVG, so every D2 diagram) scales to fit the window; a raster opens at its natural
- * size, or, when it is already shown that large (a screenshot), scaled up to fit. The zoom-in
- * cursor marks exactly those images, set on hover. Linked images keep their link, and snippets,
- * code and `.not-content` are left alone.
+ * pointer): on a touch screen, pinch-to-zoom already does this. Every content image opens, whole
+ * and fitted to the window (lib/imageZoom.mjs holds the sizing rule and its tests pin it), so
+ * the zoom-in cursor marks all of them. Linked images keep their link, and snippets, code and
+ * `.not-content` are left alone.
  */
 ---
 
@@ -60,14 +58,14 @@
 		const img = zoomable(event.target);
 		if (!img || !desktop.matches) return;
 		const size = fit(img);
-		img.toggleAttribute("data-kz-zoom", Boolean(size?.open));
+		img.toggleAttribute("data-kz-zoom", Boolean(size));
 	});
 
 	document.addEventListener("click", (event) => {
 		const img = zoomable(event.target);
 		if (!img || !desktop.matches) return;
 		const size = fit(img);
-		if (!size?.open) return;
+		if (!size) return;
 		event.preventDefault();
 		open(img, size);
 	});
