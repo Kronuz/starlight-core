@@ -190,6 +190,19 @@ display: none;
 display: block;
 margin-inline: auto;
 }
+/* Content images and players sit centered, as diagrams do. A Markdown image renders as the only
+   child of its paragraph (or of a link in it); an image with a class keeps its own placement
+   (the About page's banner, avatar, era logos and inline tech logos). */
+.sl-markdown-content p > img:only-child:not([class]),
+.sl-markdown-content p > a:only-child > img:only-child:not([class]) {
+display: block;
+margin-inline: auto;
+}
+.sl-markdown-content audio,
+.sl-markdown-content video {
+display: block;
+margin-inline: auto;
+}
 .sl-markdown-content table {
 width: -moz-fit-content;
 width: fit-content;
