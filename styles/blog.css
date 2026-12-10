@@ -1236,9 +1236,9 @@ grid-template-columns: auto 1fr auto;
 /* Prev/next pagers — unified across all three sites. Every pager renders the SAME
    structure, .pagination-links > a[rel], where each <a> IS the whole bordered button (an
    arrow + a small uppercase Previous/Next label over an accent .link-title). That covers
-   Starlight's native docs <Pagination> (About / Projects / the Xapiand docs) AND the blog's
-   custom series + chronological pagers (hand-rolled with the same markup in
-   MarkdownContent.astro). This block is self-contained (it doesn't lean on Starlight's
+   Starlight's native docs <Pagination> (About / Projects / the Xapiand docs) AND every
+   hand-rolled pager (a post's series and chronological pagers, a project part's series
+   pager), which components/Pager.astro renders. This block is self-contained (it doesn't lean on Starlight's
    scoped component CSS), so the hand-rolled and native pagers look identical; it's unlayered,
    so it wins over Starlight's @layer starlight.core. */
 .pagination-links {
