@@ -1,0 +1,32 @@
+---
+// Docs override of Starlight's Pagination, rendered by the shared Pager. Each link shows
+// the destination's page title instead of its sidebar label ("Overview" is ambiguous in a
+// pager); a link not backed by a docs page keeps its label.
+import Pager from './Pager.astro';
+import { getCollection } from 'astro:content';
+
+const { prev, next } = Astro.locals.starlightRoute.pagination;
+
+const base = import.meta.env.BASE_URL;
+const norm = (p: string) => '/' + String(p).replace(/^\/+|\/+$/g, '');
+const stripBase = (p: string) => {
+	const b = norm(base);
+	const n = norm(p);
+	return b === '/' ? n : norm(n.slice(b.length));
+};
+
+const docs = await getCollection('docs');
+const titleBySlug = new Map<string, string>();
+for (const e of docs) titleBySlug.set(norm(e.id), e.data.title);
+
+const linkFor = (link: { href: string; label: string } | undefined) =>
+	link && { href: link.href, title: titleBySlug.get(stripBase(link.href)) ?? link.label };
+---
+
+<Pager
+	prev={linkFor(prev)}
+	next={linkFor(next)}
+	prevLabel={Astro.locals.t('page.previousLink')}
+	nextLabel={Astro.locals.t('page.nextLink')}
+	class="print:hidden"
+/>

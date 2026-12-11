@@ -1,0 +1,13 @@
+---
+// Picks the visitor's platform for every `.kz-os` widget on the page: sets its data-os to
+// mac, windows, or linux, and docs.css shows the matching `.kz-os-panel`. The markup's own
+// data-os (usually "linux") is the no-JavaScript and unknown-platform fallback.
+---
+
+<script is:inline>
+	(function () {
+		var p = ((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || "").toLowerCase();
+		var os = /mac|iphone|ipad|ipod/.test(p) ? "mac" : /win/.test(p) ? "windows" : "linux";
+		document.querySelectorAll(".kz-os").forEach(function (el) { el.setAttribute("data-os", os); });
+	})();
+</script>

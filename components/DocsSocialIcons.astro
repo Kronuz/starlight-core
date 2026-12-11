@@ -1,0 +1,78 @@
+---
+// Docs override of Starlight's SocialIcons: the configured social links, then an optional
+// pill naming what the docs describe (a release or a commit) and an optional live GitHub
+// Actions badge. A site sets both through `Astro.locals.kzHeader` in its route data:
+//   pill:  { label, title, href }
+//   badge: { workflow, branch, title }   (a workflow file in the site's repository)
+// The repository comes from Starlight's edit-link base URL, as in Footer.astro.
+import Default from '@astrojs/starlight/components/SocialIcons.astro';
+import config from 'virtual:starlight/user-config';
+
+type HeaderConfig = {
+	pill?: { label: string; title: string; href: string };
+	badge?: { workflow: string; branch: string; title: string };
+};
+
+const { pill, badge } = (Astro.locals as typeof Astro.locals & { kzHeader?: HeaderConfig }).kzHeader ?? {};
+const repo = config.editLink.baseUrl?.match(/^https:\/\/github\.com\/[^/]+\/[^/]+/)?.[0];
+const workflow = badge && repo ? `${repo}/actions/workflows/${badge.workflow}` : undefined;
+---
+
+<Default {...Astro.props} />
+
+{
+	pill && (
+		<a class="kz-version-badge" href={pill.href} rel="noopener noreferrer" target="_blank" title={pill.title}>
+			{pill.label}
+		</a>
+	)
+}
+
+{
+	badge && workflow && (
+		<a
+			class="kz-ci-badge"
+			href={`${workflow}?query=branch%3A${encodeURIComponent(badge.branch)}`}
+			rel="noopener noreferrer"
+			target="_blank"
+			title={badge.title}
+		>
+			<img src={`${workflow}/badge.svg?branch=${encodeURIComponent(badge.branch)}`} alt={badge.title} />
+		</a>
+	)
+}
+
+<style>
+	.kz-version-badge {
+		display: inline-flex;
+		align-items: center;
+		padding: 0.2rem 0.55rem;
+		border-radius: 999px;
+		font-size: var(--sl-text-xs);
+		font-weight: 600;
+		line-height: 1;
+		white-space: nowrap;
+		color: var(--sl-color-text-accent);
+		background: var(--sl-color-gray-6);
+		border: 1px solid var(--sl-color-gray-5);
+		text-decoration: none;
+	}
+	.kz-version-badge:hover {
+		color: var(--sl-color-white);
+		border-color: var(--sl-color-text-accent);
+	}
+	.kz-ci-badge {
+		display: inline-flex;
+		align-items: center;
+	}
+	.kz-ci-badge img {
+		display: block;
+		height: 20px;
+	}
+	/* The header gets tight on phones; keep the pill, drop the wider badge image. */
+	@media (max-width: 50rem) {
+		.kz-ci-badge {
+			display: none;
+		}
+	}
+</style>
