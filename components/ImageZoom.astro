@@ -36,22 +36,28 @@
 		img.alt || img.closest("figure")?.querySelector("figcaption")?.textContent?.trim() || "Image";
 
 	let dialog: HTMLDialogElement | null = null;
-	const open = (img: HTMLImageElement, size: { width: number; height: number; pixelated: boolean }) => {
-		if (!dialog) {
-			dialog = document.createElement("dialog");
-			dialog.className = "kz-zoom";
-			dialog.append(document.createElement("img"));
-			dialog.addEventListener("click", () => dialog?.close());
-			document.body.append(dialog);
-		}
-		const big = dialog.querySelector("img")!;
+	let opening = 0;
+	// Each zoom gets a fresh image and the modal opens once it has decoded, so the previous
+	// image never shows while the next one loads. A later click wins over a pending one.
+	const open = async (img: HTMLImageElement, size: { width: number; height: number; pixelated: boolean }) => {
+		const ticket = ++opening;
+		const big = document.createElement("img");
 		big.src = img.currentSrc || img.src;
 		big.alt = describe(img);
 		big.style.width = `${Math.round(size.width)}px`;
 		big.style.height = `${Math.round(size.height)}px`;
 		big.classList.toggle("is-pixelated", size.pixelated);
+		await big.decode().catch(() => {});
+		if (ticket !== opening) return;
+		if (!dialog) {
+			dialog = document.createElement("dialog");
+			dialog.className = "kz-zoom";
+			dialog.addEventListener("click", () => dialog?.close());
+			document.body.append(dialog);
+		}
+		dialog.replaceChildren(big);
 		dialog.setAttribute("aria-label", big.alt);
-		dialog.showModal();
+		if (!dialog.open) dialog.showModal();
 	};
 
 	document.addEventListener("mouseover", (event) => {
