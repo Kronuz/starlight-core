@@ -1,23 +1,10 @@
-/* Kronuz brand palette — greens pulled from the old Jekyll site
-   (theme_color_light #bfdd97, theme_color_dark #8fc44a, quickstart #689137). */
-
-:root {
-	--sl-color-accent-low: #d7eab9;
-	--sl-color-accent: #5d8a2c;
-	--sl-color-accent-high: #294012;
-}
-
-:root[data-theme='dark'] {
-	--sl-color-accent-low: #1d3007;
-	--sl-color-accent: #7aa83e;
-	--sl-color-accent-high: #c8e4a1;
-}
+/* The accent colors come from the site's palette (styles/palettes/, lib/palettes.mjs). */
 
 /* Nudge Starlight's neutral ramp off its cool 224deg default. The dark surfaces
    (page bg, elevated bg, borders) are neutral gray, anchored so the elevated
    surface lands on the Kronuz editor bg #383838; the text grays keep a faint
    warmth, mirroring the Kronuz UI (neutral surfaces, warmth in text/accents).
-   Green stays the accent. */
+   The palette supplies the accent. */
 :root {
 	--sl-color-white: hsl(22, 8%, 11%);
 	--sl-color-gray-1: hsl(22, 6%, 17%);
@@ -389,20 +376,12 @@ html.snippet-no-lines .snippet-code pre.shiki .line::before {
    leaves the dim body text unchanged, so the selected text is barely readable. The
    more-specific .snippet-code rules below keep their blue tint inside code. */
 ::selection {
-	background-color: #c8e4a1;
-	color: #1d3007;
+	background-color: var(--kz-selection-bg);
+	color: var(--kz-selection-fg);
 }
 ::-moz-selection {
-	background-color: #c8e4a1;
-	color: #1d3007;
-}
-[data-theme='dark'] ::selection {
-	background-color: #3d6b1e;
-	color: #e3f0cf;
-}
-[data-theme='dark'] ::-moz-selection {
-	background-color: #3d6b1e;
-	color: #e3f0cf;
+	background-color: var(--kz-selection-bg);
+	color: var(--kz-selection-fg);
 }
 /* The actual text selection gets a distinct blue tint (the editor theme's
    selection color), so a precise selection reads apart from the warm/gray line

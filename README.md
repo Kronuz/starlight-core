@@ -35,3 +35,11 @@ export const collections = blogCollections();
 A docs site uses `docsMarkdown` and `kronuzDocs({ discussions, header, footer, restHost })` from
 `lib/kronuzDocs.mjs` instead. The plugins register the shared components, pages, CSS, and
 route middleware; a site's own `components` entries override them.
+
+Both take a `palette` for the accent color: `green` (the default), `teal`, `blue`, `purple`,
+`magenta`, `red` or `orange`. It colors links, highlights, selection, the docs quick-start bar
+and the D2 diagrams, in the light and dark themes:
+
+```js
+plugins: kronuzDocs({ palette: 'purple' }),
+```

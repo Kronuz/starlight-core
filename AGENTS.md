@@ -46,6 +46,14 @@ Home features: `Features.astro` and `Feature.astro` (`title`, `href`, `link`) re
 home page's feature grid with `styles/features.css`: borderless, three columns on desktop, the
 title linking where the "→" link goes. The grid is set in Lato Light.
 
+Palettes: a site picks its accent with `palette` (`lib/palettes.mjs`). Green holds the
+hand-tuned Kronuz colors; the others turn green to another OKLCH hue, keeping lightness and
+chroma, so contrast carries over: every palette's accent text measures at least green's, 4.0:1
+on the light theme and 11.8:1 on the dark. `scripts/build-palettes.mjs` writes `styles/palettes/<name>.css`, which the plugins
+load, and `test/palettes.test.mjs` fails when those files are stale. renderD2 paints diagrams
+in the site's palette (set by `siteConfig()`); Astro caches rendered Markdown, so a palette
+change needs `astro build --force`. Code colors and the green "Copied" tooltip stay.
+
 Fonts: every site is set in Lato (`--sl-font`), and code in MesloLGL Nerd Font
 (`--sl-font-mono`), both self-hosted in `fonts/` and declared in `styles/fonts.css`, so no site
 loads a font from elsewhere.
