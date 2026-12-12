@@ -1482,9 +1482,11 @@ starlight-toc a[href='#_top'] {
 	margin-left: calc(50% - 50vw);
 	margin-right: calc(50% - 50vw);
 }
+/* minmax(0, ...) lets a column shrink below its content, so a long command line in the
+   terminal scrolls inside it instead of widening the page. */
 .kz-qs-inner {
 	display: grid;
-	grid-template-columns: 38.27% 61.73%;
+	grid-template-columns: minmax(0, 38.27fr) minmax(0, 61.73fr);
 	gap: 2rem;
 	align-items: center;
 	max-width: 60rem;
@@ -1516,7 +1518,7 @@ starlight-toc a[href='#_top'] {
 .kz-os-panel .expressive-code pre { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); }
 
 @media (max-width: 50rem) {
-	.kz-qs-inner { grid-template-columns: 1fr; gap: 1rem; }
+	.kz-qs-inner { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
 	.kz-intro { font-size: 2.2rem; }
 	.kz-lede { font-size: 1.35rem; }
 }
