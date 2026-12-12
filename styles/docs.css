@@ -1442,7 +1442,6 @@ starlight-toc a[href='#_top'] {
 	max-width: 60rem;
 	margin: 0 auto;
 	text-align: center;
-	text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
 }
 /* <em> is plain italic here (Jekyll gives it no colour or weight); undo the docs
    theme's emphasis styling so it is not bold or green. */

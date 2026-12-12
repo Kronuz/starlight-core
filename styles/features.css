@@ -4,7 +4,6 @@
 .kz-features {
 	font-family: Lato, 'Helvetica Neue', Helvetica, Arial, sans-serif;
 	font-weight: 300;
-	text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
 	display: grid;
 	grid-template-columns: repeat(3, 1fr);
 	align-items: start;
