@@ -1,8 +1,7 @@
 /* The home pages' feature grid (Features.astro, Feature.astro), the same on all four sites:
-   three columns on desktop, one on a phone, no borders, set in Lato Light. Each title links
+   three columns on desktop, one on a phone, no borders, in Lato Light. Each title links
    where the feature's "→" link goes. */
 .kz-features {
-	font-family: Lato, 'Helvetica Neue', Helvetica, Arial, sans-serif;
 	font-weight: 300;
 	display: grid;
 	grid-template-columns: repeat(3, 1fr);

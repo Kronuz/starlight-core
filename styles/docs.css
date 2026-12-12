@@ -1433,11 +1433,10 @@ starlight-toc a[href='#_top'] {
 	font-size: var(--sl-text-base);
 }
 
-/* Home splash -- a port of the Jekyll landing: Lato (styles/fonts.css), a
+/* Home splash -- a port of the Jekyll landing: Lato Light, a
    full-bleed green quickstart bar with the terminal snippet on it, and a dark
    footer. Kept scoped to .kz-home so the docs pages keep their own typography. */
 .kz-home {
-	font-family: Lato, 'Helvetica Neue', Helvetica, Arial, sans-serif;
 	font-weight: 300;
 	max-width: 60rem;
 	margin: 0 auto;
@@ -1494,7 +1493,6 @@ starlight-toc a[href='#_top'] {
 	text-align: left;
 }
 .kz-qs-left h3 {
-	font-family: Lato, sans-serif;
 	font-weight: 700;
 	font-size: 1.7rem;
 	line-height: 1.2;

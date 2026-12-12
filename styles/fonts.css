@@ -1,5 +1,5 @@
-/* The fonts every Kronuz site uses; kronuzBlog() and kronuzDocs() load this first: the code
-   font, and Lato for the home pages (Latin subsets, SIL Open Font License, fonts/OFL-Lato.txt). */
+/* The fonts every Kronuz site uses; kronuzBlog() and kronuzDocs() load this first: Lato for
+   the text (Latin subsets, SIL Open Font License, fonts/OFL-Lato.txt) and MesloLGL for code. */
 
 /* Code font: a subset of MesloLGL Nerd Font, so code blocks, the ```ansi terminal
    captures, and the snippet viewers render Nerd Font glyphs (git branch, host
@@ -39,6 +39,7 @@
 	/* Calculated by scripts/subset-fonts.py metrics from the regular font:
 	   row = ceil((1992 - -618) / 2048 * 14px) = 18px;
 	   tracking = (20 + 20) / 2048em = 0.01953125em. */
+	--sl-font: Lato, 'Helvetica Neue', Helvetica, Arial, sans-serif;
 	--sl-font-mono: "MesloLGL Nerd Font", ui-monospace, monospace;
 	--kz-code-font-size: 0.875rem;
 	--kz-code-line-height: 1.2857142857; /* 18px / 14px */
@@ -59,6 +60,22 @@
 	font-weight: 300;
 	font-display: swap;
 	src: url("../fonts/Lato-LightItalic.latin.woff2") format("woff2");
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+	font-family: "Lato";
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url("../fonts/Lato-Regular.latin.woff2") format("woff2");
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+	font-family: "Lato";
+	font-style: italic;
+	font-weight: 400;
+	font-display: swap;
+	src: url("../fonts/Lato-RegularItalic.latin.woff2") format("woff2");
 	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {

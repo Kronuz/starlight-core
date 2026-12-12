@@ -44,8 +44,11 @@ short, wrapped body. Build and browser tests run under `quiet light` after
 
 Home features: `Features.astro` and `Feature.astro` (`title`, `href`, `link`) render every
 home page's feature grid with `styles/features.css`: borderless, three columns on desktop, the
-title linking where the "→" link goes. The grid is set in Lato Light, self-hosted in `fonts/` (Latin
-subsets, OFL) with the code font in `styles/fonts.css`, so no site loads Google Fonts.
+title linking where the "→" link goes. The grid is set in Lato Light.
+
+Fonts: every site is set in Lato (`--sl-font`), and code in MesloLGL Nerd Font
+(`--sl-font-mono`), both self-hosted in `fonts/` and declared in `styles/fonts.css`, so no site
+loads a font from elsewhere.
 
 Theme: `ThemeToggle.astro` replaces Starlight's theme dropdown with one icon button that cycles
 System, Light and Dark (laptop, sun, moon). From System it first switches to the opposite of the
