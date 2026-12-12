@@ -46,6 +46,8 @@
 	--snip-bar-bg: #2b2b2b;
 	--snip-dots: #cccccc;
 	--snip-shadow: 0.1rem 0.1rem 0.2rem #0000005b;
+	/* Inline code sits one step off the page, as on the light theme (Starlight uses gray-5 here). */
+	--sl-color-bg-inline-code: var(--sl-color-gray-6);
 }
 
 /* Bigger brand logo. Starlight derives the logo height from the nav height
