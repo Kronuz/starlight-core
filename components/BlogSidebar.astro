@@ -11,8 +11,9 @@
  *   - outside the blog: the authoritative menu (Blog, Projects, About);
  *   - inside the blog: the authoritative menu with the blog's own "All posts"
  *     (relabeled "Blog", kept current for the whole section) in the global
- *     "Blog" link's place, then the blog's groups (Featured, Series, Recent
- *     posts, Tags). The single-author Authors group is dropped.
+ *     "Blog" link's place and the blog's groups (Featured, Series, Recent posts,
+ *     Tags, collapsed) right under it, as Projects lists its projects. The
+ *     single-author Authors group is dropped.
  * A single global RSS link is then appended last on every page (replacing
  * starlight-blog's own RSS entry, which we drop to avoid a duplicate). Only the link
  * to this page keeps the filled current highlight; other current links are its
@@ -59,7 +60,6 @@ function blogPostNav(entries) {
 }
 
 let menu = buildSidebar(pathname);
-let extras = [];
 if (onBlog) {
   // "Recent posts" is capped at RECENT_POST_COUNT; if there are more posts, append a
   // "View more" link that jumps to the /blog/ page continuing right after the recent list
@@ -77,13 +77,15 @@ if (onBlog) {
     attrs: { "data-view-more": "" },
   };
   const isRecentGroup = (e) => e.type === "group" && e.label === recentLabel;
-  extras = blogPostNav(route.sidebar).map((e) => {
+  const tagsLabel = Astro.locals.t("starlightBlog.sidebar.tags");
+  const extras = blogPostNav(route.sidebar).map((e) => {
     if (isBlogRoot(e)) {
       return { ...e, label: "Blog", isCurrent: true, attrs: { ...(e.attrs ?? {}), "data-icon": "open-book" } };
     }
     if (showViewMore && isRecentGroup(e)) {
       return { ...e, entries: [...e.entries, viewMore] };
     }
+    if (e.type === "group" && e.label === tagsLabel) return { ...e, collapsed: true };
     return e;
   });
   // A "Series" group listing the article series, placed right after "Featured posts"
@@ -132,11 +134,11 @@ if (onBlog) {
       else extras.unshift(seriesGroup);
     }
   }
-  // The blog's own "Blog" link takes the global one's place, so the menu keeps its order;
-  // the blog's groups follow the menu.
+  // The blog's own "Blog" link and its groups take the global link's place, so the menu keeps
+  // its order and the groups sit under Blog.
   const blogLink = extras.find(isBlogRoot);
-  menu = menu.flatMap((e) => (isBlogRoot(e) ? (blogLink ? [blogLink] : [e]) : [e]));
-  extras = extras.filter((e) => e !== blogLink);
+  const groups = extras.filter((e) => e !== blogLink);
+  menu = menu.flatMap((e) => (isBlogRoot(e) ? [blogLink ?? e, ...groups] : [e]));
 } else if (onProjects) {
   // Expand the "Projects" entry in place: keep it as the (current) section link, then list
   // the featured + active projects right under it, the current one lit. Mirrors how the
@@ -166,7 +168,7 @@ const hintAncestors = (entries) =>
     if (!e.isCurrent || normPath(e.href) === here) return e;
     return { ...e, isCurrent: false, attrs: { ...(e.attrs ?? {}), "data-ancestor": "" } };
   });
-route.sidebar = hintAncestors([...menu, ...extras, RSS]);
+route.sidebar = hintAncestors([...menu, RSS]);
 ---
 
 <Default />
