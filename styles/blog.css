@@ -78,30 +78,6 @@
 }
 }
 
-/* Splash feature cards. We use our OWN grid wrapper (.hero-cards) instead of
-   Starlight's <CardGrid> to avoid a FOUC: Starlight's .card-grid base+2-column
-   rules and our customCss land in different stylesheet chunks that load in a
-   different order, so overriding .card-grid flickered 2-up -> 3-up on load.
-   With our own class there is a single source of truth for the layout, so no
-   competing rule to flicker through. The <Card> children keep their own
-   styling (border colors, padding) from Starlight. */
-.hero-cards {
-	display: grid;
-	grid-template-columns: 1fr; /* mobile: stacked */
-	gap: 1rem;
-}
-
-.hero-cards > * {
-	margin-top: 0 !important; /* match Starlight's .card-grid > * reset */
-}
-
-@media (min-width: 50rem) {
-	.hero-cards {
-		grid-template-columns: 1fr 1fr 1fr; /* desktop: equal thirds */
-		gap: 1rem;
-	}
-}
-
 /* Tighten the gap between the hero and the cards. Starlight's desktop hero uses
    padding-block: clamp(2.5rem, calc(1rem + 10vmin), 10rem); shrink it hard so the
    splash (big logo + REPL + cards + footer) fits one screen without scrolling. */
@@ -250,18 +226,6 @@ border-radius: 1px;
 /* Tighten the hero's vertical rhythm (title / tagline / actions) on the splash. */
 .hero .stack { gap: clamp(0.9rem, calc(0.9rem + 0.4vw), 1.4rem); }
 
-/* Splash feature cards: compact padding, smaller titles, and tight paragraph
-   rhythm so three cards + the footer clear the fold under the big logo. Scoped
-   to .hero-cards so doc-page <Card>s keep their roomier sizing. */
-.hero-cards { margin-top: 0.5rem; }
-.hero-cards .card {
-padding: 0.95rem 1.2rem;
-}
-.hero-cards .card .title {
-font-size: var(--sl-text-h3);
-margin-bottom: 0.3rem;
-}
-.hero-cards .card p { margin-block: 0.3rem; }
 
 /* Source-code snippet viewer (```snippet fences + /snippets/view/<file>/). */
 .snippet {

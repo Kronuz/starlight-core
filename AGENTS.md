@@ -42,6 +42,10 @@ Do not add AI attribution. Commit messages have an imperative subject and a
 short, wrapped body. Build and browser tests run under `quiet light` after
 `quiet check` on the shared development machine.
 
+Home features: `Features.astro` and `Feature.astro` (`title`, `href`, `link`) render every
+home page's feature grid with `styles/features.css`: borderless, three columns on desktop, the
+title linking where the "→" link goes.
+
 Theme: `ThemeToggle.astro` replaces Starlight's theme dropdown with one icon button that cycles
 System, Light and Dark (laptop, sun, moon). From System it first switches to the opposite of the
 system's scheme, so the first click always changes the page. It stores Starlight's own

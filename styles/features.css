@@ -1,0 +1,25 @@
+/* The home pages' feature grid (Features.astro, Feature.astro), the same on all four sites:
+   three columns on desktop, one on a phone, no borders. Each title links where the
+   feature's "→" link goes. */
+.kz-features {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	align-items: start;
+	gap: 1.5rem 2.5rem;
+	margin: 2.5rem 0;
+	text-align: left;
+}
+/* Starlight adds margin-top between adjacent block siblings in markdown content
+   (.sl-markdown-content :not(inline) + :not(inline)); reset it so each row's tops line up. */
+.kz-features > *,
+.kz-feature > * { margin-top: 0; }
+.kz-feature h2 { font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 0.5rem; }
+.kz-feature h2 a { color: inherit; text-decoration: none; font-weight: inherit; }
+.kz-feature h2 a:hover { color: var(--sl-color-text-accent); }
+.kz-feature p { margin: 0 0 0.6rem; font-size: 1.05rem; line-height: 1.45; color: var(--sl-color-gray-2); }
+.kz-feature a { color: var(--sl-color-text-accent); text-decoration: none; font-weight: 700; }
+.kz-feature a:hover { text-decoration: underline; }
+
+@media (max-width: 50rem) {
+	.kz-features { grid-template-columns: 1fr; }
+}

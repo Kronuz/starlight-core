@@ -1,0 +1,16 @@
+---
+// One home-page feature: a title linking to `href`, its text (the slot), and the same link
+// again as "<link> →". Sits in <Features>, the three-column grid (styles/features.css).
+interface Props {
+	title: string;
+	href: string;
+	link: string;
+}
+const { title, href, link } = Astro.props;
+---
+
+<div class="kz-feature">
+	<h2><a href={href}>{title}</a></h2>
+	<slot />
+	<a class="kz-feature-more" href={href}>{link} →</a>
+</div>

@@ -78,30 +78,6 @@
 }
 }
 
-/* Splash feature cards. We use our OWN grid wrapper (.hero-cards) instead of
-   Starlight's <CardGrid> to avoid a FOUC: Starlight's .card-grid base+2-column
-   rules and our customCss land in different stylesheet chunks that load in a
-   different order, so overriding .card-grid flickered 2-up -> 3-up on load.
-   With our own class there is a single source of truth for the layout, so no
-   competing rule to flicker through. The <Card> children keep their own
-   styling (border colors, padding) from Starlight. */
-.hero-cards {
-	display: grid;
-	grid-template-columns: 1fr; /* mobile: stacked */
-	gap: 1rem;
-}
-
-.hero-cards > * {
-	margin-top: 0 !important; /* match Starlight's .card-grid > * reset */
-}
-
-@media (min-width: 50rem) {
-	.hero-cards {
-		grid-template-columns: 1fr 1fr 1fr; /* desktop: equal thirds */
-		gap: 1rem;
-	}
-}
-
 /* Tighten the gap between the hero and the cards. Starlight's desktop hero uses
    padding-block: clamp(2.5rem, calc(1rem + 10vmin), 10rem); shrink it hard so the
    splash (big logo + REPL + cards + footer) fits one screen without scrolling. */
@@ -223,18 +199,6 @@ border-radius: 1px;
 /* Tighten the hero's vertical rhythm (title / tagline / actions) on the splash. */
 .hero .stack { gap: clamp(0.9rem, calc(0.9rem + 0.4vw), 1.4rem); }
 
-/* Splash feature cards: compact padding, smaller titles, and tight paragraph
-   rhythm so three cards + the footer clear the fold under the big logo. Scoped
-   to .hero-cards so doc-page <Card>s keep their roomier sizing. */
-.hero-cards { margin-top: 0.5rem; }
-.hero-cards .card {
-padding: 0.95rem 1.2rem;
-}
-.hero-cards .card .title {
-font-size: var(--sl-text-h3);
-margin-bottom: 0.3rem;
-}
-.hero-cards .card p { margin-block: 0.3rem; }
 
 /* Source-code snippet viewer (```snippet fences + /snippets/view/<file>/). */
 .snippet {
@@ -1501,24 +1465,10 @@ starlight-toc a[href='#_top'] {
 	margin: 0 auto 2.5rem;
 	max-width: 46rem;
 }
-.kz-features {
-	display: grid;
-	grid-template-columns: repeat(3, 1fr);
-	align-items: start;
-	gap: 1.5rem 2.5rem;
-	margin: 2.5rem 0;
-	text-align: left;
-}
-.kz-feature h2 { font-size: 2rem; font-weight: 700; margin: 0 0 0.5rem; }
 /* Starlight adds margin-top between adjacent block siblings in markdown content
-   (.sl-markdown-content :not(inline) + :not(inline)). Inside these multi-column
-   layouts that pushed every cell after the first down, so a row's first column sat
-   higher than the rest. Reset it for the direct children so each row's tops line up. */
-.kz-features > *,
+   (.sl-markdown-content :not(inline) + :not(inline)). Inside this multi-column layout
+   that pushes every cell after the first down; reset it so each row's tops line up. */
 .kz-qs-inner > * { margin-top: 0; }
-.kz-feature p { margin: 0 0 0.6rem; font-size: 1.05rem; line-height: 1.45; color: var(--sl-color-gray-2); }
-.kz-feature a { color: var(--sl-color-text-accent); text-decoration: none; font-weight: 700; }
-.kz-feature a:hover { text-decoration: underline; }
 
 /* The green bar spans the whole viewport (side to side); an inner wrapper holds the
    constrained golden-section grid (heading left, terminal right). */
@@ -1566,7 +1516,6 @@ starlight-toc a[href='#_top'] {
 .kz-os-panel .expressive-code pre { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); }
 
 @media (max-width: 50rem) {
-	.kz-features { grid-template-columns: 1fr; }
 	.kz-qs-inner { grid-template-columns: 1fr; gap: 1rem; }
 	.kz-intro { font-size: 2.2rem; }
 	.kz-lede { font-size: 1.35rem; }
