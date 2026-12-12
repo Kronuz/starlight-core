@@ -1,5 +1,6 @@
 ---
-// Docs override of Starlight's SocialIcons: the configured social links, then an optional
+// Docs override of Starlight's SocialIcons: the Kronuz mark linking home, the configured
+// social links, then an optional
 // pill naming what the docs describe (a release or a commit) and an optional live GitHub
 // Actions badge. A site sets both through kronuzDocs()'s `header` option:
 //   pill:  { label, title, href }
@@ -8,6 +9,7 @@
 import Default from '@astrojs/starlight/components/SocialIcons.astro';
 import config from 'virtual:starlight/user-config';
 import kronuz from 'virtual:kronuz/config';
+import { KRONUZ_HOME } from '../lib/home.mjs';
 
 type HeaderConfig = {
 	pill?: { label: string; title: string; href: string };
@@ -19,6 +21,7 @@ const repo = config.editLink.baseUrl?.match(/^https:\/\/github\.com\/[^/]+\/[^/]
 const workflow = badge && repo ? `${repo}/actions/workflows/${badge.workflow}` : undefined;
 ---
 
+<a class="kz-home" href={KRONUZ_HOME} title="Kronuz" aria-label="Kronuz home"></a>
 <Default {...Astro.props} />
 
 {
@@ -44,6 +47,21 @@ const workflow = badge && repo ? `${repo}/actions/workflows/${badge.workflow}` :
 }
 
 <style>
+	/* Kronuz's favicon as a mask, so the mark takes the header icons' color and hover. */
+	.kz-home {
+		display: inline-block;
+		width: 1rem;
+		height: 1rem;
+		margin: -0.5em;
+		padding: 0.5em;
+		box-sizing: content-box;
+		background-color: var(--sl-color-text-accent);
+		mask: url('https://kronuz.com/favicon.svg') center / 1rem no-repeat content-box;
+		-webkit-mask: url('https://kronuz.com/favicon.svg') center / 1rem no-repeat content-box;
+	}
+	.kz-home:hover {
+		background-color: var(--sl-color-white);
+	}
 	.kz-version-badge {
 		display: inline-flex;
 		align-items: center;

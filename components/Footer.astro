@@ -5,11 +5,11 @@ import Pagination from 'virtual:starlight/components/Pagination';
 import config from 'virtual:starlight/user-config';
 import { Icon } from '@astrojs/starlight/components';
 import kronuz from 'virtual:kronuz/config';
+import { KRONUZ_HOME } from '../lib/home.mjs';
 
 type FooterConfig = {
-	copyright?: string;
-	copyrightHref?: string;
-	copyrightSuffix?: string;
+	/** The license line after the copyright, linking to the site's license page. */
+	license?: { name: string; href: string };
 	social?: { icon: string; label: string; href: string }[];
 	showPayPal?: boolean;
 	/** Show the anonymous page-view notice, for sites that render the Kronuz Discussions beacon. */
@@ -27,7 +27,6 @@ const defaults = {
 	showPayPal: true,
 };
 const options = { ...defaults, ...(kronuz.footer as FooterConfig) };
-const copyright = options.copyright ?? `© ${new Date().getFullYear()} Germán Méndez Bravo`;
 const hostedHref = config.editLink.baseUrl?.match(/^https:\/\/github\.com\/[^/]+\/[^/]+/)?.[0] ?? 'https://github.com';
 ---
 
@@ -38,10 +37,6 @@ const hostedHref = config.editLink.baseUrl?.match(/^https:\/\/github\.com\/[^/]+
 	</div>
 	<Pagination />
 	<div class="kz-site-footer">
-			<p class="kz-copyright">
-				{options.copyrightHref ? <a href={options.copyrightHref}>{copyright}</a> : copyright}
-				{options.copyrightSuffix && <span>{options.copyrightSuffix}</span>}
-			</p>
 			{(options.social.length > 0 || options.showPayPal) && <div class="kz-social">
 				{options.social.map((s) => (
 					<a class="kz-social-link" href={s.href} aria-label={s.label} title={s.label} target={s.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer"><Icon name={s.icon as any} /></a>
@@ -52,6 +47,10 @@ const hostedHref = config.editLink.baseUrl?.match(/^https:\/\/github\.com\/[^/]+
 					</a>
 				)}
 			</div>}
+			<p class="kz-copyright">
+				© {new Date().getFullYear()} <a href={KRONUZ_HOME}>Germán Méndez Bravo (Kronuz)</a>.
+				{options.license && <>{' '}Released under the <a href={options.license.href}>{options.license.name}</a>.</>}
+			</p>
 		{options.statsNotice && (
 			<p class="kz-stats-notice">
 				Visits are <a href="https://github.com/Kronuz/discussions/blob/main/STATS.md" target="_blank" rel="noopener noreferrer">counted anonymously</a>,
