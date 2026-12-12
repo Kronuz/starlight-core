@@ -23,8 +23,15 @@ diagram rendering, and the page chrome live once in this package. A shared chang
 all four sites, by before/after builds compared page by page, before the package revision is
 updated there.
 
+The code font, a subset of MesloLGL Nerd Font, lives in `fonts/` and loads through
+`styles/fonts.css` on all four sites. `kronuzBlog()` adds each post's subtitle to
+starlight-blog's post-list `Preview.astro` with a Vite transform, and fails the build if a
+starlight-blog release moves the line it goes before.
+
 `scripts/build-icons.mjs` renders a site's icons from its `src/assets/logo.svg` (each site's
-`npm run icons`); `scripts/build-themes.mjs` regenerates `styles/themes.mjs`.
+`npm run icons`); `scripts/build-themes.mjs` regenerates `styles/themes.mjs`;
+`scripts/subset-fonts.py` rebuilds `fonts/`; `scripts/check-links.mjs` checks a built site's
+internal links and anchors (each site's `npm run links`, with `--base` on the docs sites).
 
 Public commits use `Germán Méndez Bravo <german.mb@gmail.com>` on `main`.
 Do not add AI attribution. Commit messages have an imperative subject and a
