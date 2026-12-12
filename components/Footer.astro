@@ -48,13 +48,13 @@ const hostedHref = config.editLink.baseUrl?.match(/^https:\/\/github\.com\/[^/]+
 			<p class="kz-copyright">
 				© {new Date().getFullYear()} <a href={KRONUZ_HOME}>Germán Méndez Bravo (Kronuz)</a>.
 			</p>
+		<p class="kz-hosted">Proudly hosted by <a href={hostedHref} target="_blank" rel="noopener noreferrer"><Icon name="github" size="1em" /> GitHub</a></p>
 		{options.statsNotice && (
 			<p class="kz-stats-notice">
 				Visits are <a href="https://github.com/Kronuz/discussions/blob/main/STATS.md" target="_blank" rel="noopener noreferrer">counted anonymously</a>,
 				with no cookies or identifiers. <a href="?stats=off" rel="nofollow">Don't count mine</a>.
 			</p>
 		)}
-		<p class="kz-hosted">Proudly hosted by <a href={hostedHref} target="_blank" rel="noopener noreferrer"><Icon name="github" size="1em" /> GitHub</a></p>
 	</div>
 </footer>
 
@@ -63,7 +63,8 @@ const hostedHref = config.editLink.baseUrl?.match(/^https:\/\/github\.com\/[^/]+
 	.kz-hosted a { color: inherit; white-space: nowrap; text-decoration: none; }
 	.kz-hosted a svg { vertical-align: -0.125em; margin-inline-end: 0.2em; }
 	.kz-hosted a:hover { color: var(--sl-color-text-accent); }
-	.kz-stats-notice { margin: 0; color: var(--sl-color-gray-3); font-size: var(--sl-text-xs); }
+	/* Last and dimmed: present for anyone who looks, quiet for everyone else. */
+	.kz-stats-notice { margin: 0; color: var(--sl-color-gray-4); font-size: var(--sl-text-xs); }
 	.kz-stats-notice a { color: inherit; }
 	.kz-stats-notice a:hover { color: var(--sl-color-text-accent); }
 </style>
