@@ -23,7 +23,9 @@ A site keeps only its content, branding (`SiteTitle`, the public blog's `SocialI
 home page hero), redirects, `head` tags, and deployment. Markdown, reading controls, code and
 diagram rendering, and the page chrome live once in this package. A shared change is tested in
 all four sites, by before/after builds compared page by page, before the package revision is
-updated there.
+updated there. Update the revision in a site's `package.json` and `package-lock.json` together
+(the root entry and the `resolved` URL): the build fails when the installed revision is not the
+pinned one (`lib/checkPin.mjs`).
 
 The code font, a subset of MesloLGL Nerd Font, lives in `fonts/` and loads through
 `styles/fonts.css` on all four sites. `kronuzBlog()` adds each post's subtitle to
