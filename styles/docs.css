@@ -1433,7 +1433,7 @@ starlight-toc a[href='#_top'] {
 	font-size: var(--sl-text-base);
 }
 
-/* Home splash -- a port of the Jekyll landing: Lato body + Montserrat display, a
+/* Home splash -- a port of the Jekyll landing: Lato (styles/fonts.css), a
    full-bleed green quickstart bar with the terminal snippet on it, and a dark
    footer. Kept scoped to .kz-home so the docs pages keep their own typography. */
 .kz-home {

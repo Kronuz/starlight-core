@@ -1,7 +1,10 @@
 /* The home pages' feature grid (Features.astro, Feature.astro), the same on all four sites:
-   three columns on desktop, one on a phone, no borders. Each title links where the
-   feature's "→" link goes. */
+   three columns on desktop, one on a phone, no borders, set in Lato Light. Each title links
+   where the feature's "→" link goes. */
 .kz-features {
+	font-family: Lato, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+	font-weight: 300;
+	text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
 	display: grid;
 	grid-template-columns: repeat(3, 1fr);
 	align-items: start;
@@ -16,7 +19,8 @@
 .kz-feature h2 { font-size: 2rem; font-weight: 700; line-height: 1.2; margin: 0 0 0.5rem; }
 .kz-feature h2 a { color: inherit; text-decoration: none; font-weight: inherit; }
 .kz-feature h2 a:hover { color: var(--sl-color-text-accent); }
-.kz-feature p { margin: 0 0 0.6rem; font-size: 1.05rem; line-height: 1.45; color: var(--sl-color-gray-2); }
+.kz-feature p { margin: 0 0 0.6rem; font-size: 1.05rem; font-weight: inherit; line-height: 1.45; color: var(--sl-color-gray-2); }
+.kz-feature em { font-style: italic; font-weight: inherit; color: inherit; }
 .kz-feature a { color: var(--sl-color-text-accent); text-decoration: none; font-weight: 700; }
 .kz-feature a:hover { text-decoration: underline; }
 
