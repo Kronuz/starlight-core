@@ -8,8 +8,6 @@ import kronuz from 'virtual:kronuz/config';
 import { KRONUZ_HOME } from '../lib/home.mjs';
 
 type FooterConfig = {
-	/** The license line after the copyright, linking to the site's license page. */
-	license?: { name: string; href: string };
 	social?: { icon: string; label: string; href: string }[];
 	showPayPal?: boolean;
 	/** Show the anonymous page-view notice, for sites that render the Kronuz Discussions beacon. */
@@ -49,7 +47,6 @@ const hostedHref = config.editLink.baseUrl?.match(/^https:\/\/github\.com\/[^/]+
 			</div>}
 			<p class="kz-copyright">
 				© {new Date().getFullYear()} <a href={KRONUZ_HOME}>Germán Méndez Bravo (Kronuz)</a>.
-				{options.license && <>{' '}Released under the <a href={options.license.href}>{options.license.name}</a>.</>}
 			</p>
 		{options.statsNotice && (
 			<p class="kz-stats-notice">

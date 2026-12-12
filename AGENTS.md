@@ -13,8 +13,8 @@ menu from `lib/blogSidebar.mjs`. A blog's `src/content.config.ts` uses `blogColl
 from `lib/content.mjs`. A site's own `components` entries win over the package's.
 
 Site settings reach the components as `virtual:kronuz/config` (`lib/kronuzSite.mjs`): the
-Discussions backend and key, the footer (`Footer.astro`: social links, PayPal, the license
-line, the anonymous page-view notice), the docs header pill and build badge
+Discussions backend and key, the footer (`Footer.astro`: social links, PayPal, the
+anonymous page-view notice), the docs header pill and build badge
 (`DocsSocialIcons.astro`), and the blog's post counts. `Head.astro` renders the page-view
 beacon on all four sites. Every footer reads "© YYYY Germán Méndez Bravo (Kronuz).", and the
 name and the docs header's Kronuz mark link to `KRONUZ_HOME` (`lib/home.mjs`).

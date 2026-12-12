@@ -2,6 +2,7 @@
 import Default from '@astrojs/starlight/components/ThemeSelect.astro';
 import { Icon } from '@astrojs/starlight/components';
 import TextSizeToggle from './TextSizeToggle.astro';
+import { MENU } from '../lib/blogSidebar.mjs';
 
 // Header site menu, shown before the theme selector. Replaces starlight-blog's
 // built-in single "Blog" injector (we set its `navigation: 'none'`), so we own
@@ -9,12 +10,8 @@ import TextSizeToggle from './TextSizeToggle.astro';
 // mobile (so the menu stays reachable even on the splash, which has no sidebar
 // hamburger). aria-label keeps the labels for screen readers when text hides.
 // The reading text size toggle sits just before the theme selector (desktop only;
-// on a phone it is in the header, see Search.astro).
-const items = [
-{ label: 'About', href: '/about/', icon: 'information' },
-{ label: 'Blog', href: '/blog/', icon: 'open-book' },
-{ label: 'RSS', href: '/blog/rss.xml', icon: 'rss', external: true },
-];
+// on a phone it is in the header, see Search.astro). The links are the sidebar's MENU plus RSS.
+const items = [...MENU, { label: 'RSS', href: '/blog/rss.xml', icon: 'rss', external: true }];
 ---
 
 <nav class="kz-topnav" aria-label="Site">
@@ -60,7 +57,7 @@ flex-shrink: 0;
 .kz-topnav-link:hover {
 text-decoration: underline;
 }
-/* Icons only at every size; the sidebar carries the labeled About / Blog / RSS,
+/* Icons only at every size; the sidebar carries the labeled menu,
    so the header stays compact. Labels remain in aria-label + title (tooltip). */
 .kz-topnav-label {
 display: none;
