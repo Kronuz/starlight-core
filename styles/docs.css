@@ -600,6 +600,19 @@ a[data-icon="rocket"]::before { --kz-sb-ico: url("data:image/svg+xml,%3Csvg%20xm
    trailing; the kz-icon-first marker (set via attrs.class on that action) flips
    just this one, leaving others (e.g. "Read the blog →") with a trailing icon. */
 .sl-link-button.kz-icon-first { flex-direction: row-reverse; }
+/* The kz-arrow marker adds Starlight's right arrow after the label, so an action can show
+   its icon first and still point onward ("[book] Blog ->"). Under kz-icon-first's
+   row-reverse the arrow takes order -1 to stay last. */
+.sl-link-button.kz-arrow::after {
+content: "";
+width: 1.5rem;
+height: 1.5rem;
+flex-shrink: 0;
+background-color: currentColor;
+-webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%22M17.92%2011.62a1.001%201.001%200%200%200-.21-.33l-5-5a1.003%201.003%200%201%200-1.42%201.42l3.3%203.29H7a1%201%200%200%200%200%202h7.59l-3.3%203.29a1.002%201.002%200%200%200%20.325%201.639%201%201%200%200%200%201.095-.219l5-5a1%201%200%200%200%20.21-.33%201%201%200%200%200%200-.76Z%22%2F%3E%3C%2Fsvg%3E") no-repeat center / contain;
+mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2024%2024%27%3E%3Cpath%20d%3D%22M17.92%2011.62a1.001%201.001%200%200%200-.21-.33l-5-5a1.003%201.003%200%201%200-1.42%201.42l3.3%203.29H7a1%201%200%200%200%200%202h7.59l-3.3%203.29a1.002%201.002%200%200%200%20.325%201.639%201%201%200%200%200%201.095-.219l5-5a1%201%200%200%200%20.21-.33%201%201%200%200%200%200-.76Z%22%2F%3E%3C%2Fsvg%3E") no-repeat center / contain;
+}
+.sl-link-button.kz-icon-first.kz-arrow::after { order: -1; }
 
 /* About-page lede: the role-descriptor line under the title. Styled as a quiet
    italic deck (muted, a touch larger) so it reads as a subtitle rather than a

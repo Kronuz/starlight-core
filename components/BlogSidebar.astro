@@ -8,7 +8,7 @@
  * Recent posts with the current post highlighted, Tags with counts, RSS, ...),
  * and Starlight's middleware ordering means a user route middleware can't
  * reliably run after it. So here, after it has already run, we merge:
- *   - outside the blog: the authoritative menu (About, [Projects,] Blog);
+ *   - outside the blog: the authoritative menu (Blog, Projects, About);
  *   - inside the blog: the authoritative menu with its global "Blog" link
  *     dropped, because the blog's own "All posts" (relabeled "Blog", kept
  *     current for the whole section) stands in for it, followed by Recent posts
@@ -138,7 +138,7 @@ if (onBlog) {
 } else if (onProjects) {
   // Expand the "Projects" entry in place: keep it as the (current) section link, then list
   // the featured + active projects right under it, the current one lit. Mirrors how the
-  // blog expands its posts, but inserted in place so menu order (About, Projects, Blog) holds.
+  // blog expands its posts, but inserted in place so menu order (Blog, Projects, About) holds.
   const slug = pathname.replace(/^\/projects\//, "").replace(/\/$/, "");
   const projects = await listSidebarProjects(slug);
   const sublinks = projects.map((p) => ({
