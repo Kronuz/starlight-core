@@ -1,0 +1,122 @@
+---
+// One icon button for the color theme, in place of Starlight's dropdown. It shows the chosen
+// setting (sun, moon, or laptop for the system's) and cycles through the three. From System it
+// first switches to the opposite of what the system shows, so every first click changes the page.
+// The choice is stored where Starlight's ThemeProvider reads it before paint ('starlight-theme').
+// Rendered twice, one visible at a time, like TextSizeToggle: beside the text size toggle on desktop
+// (placement "theme") and in the header next to the search button on a phone ("search"), so it is
+// reachable on pages without a menu too.
+import { Icon } from '@astrojs/starlight/components';
+
+interface Props {
+	placement: 'theme' | 'search';
+}
+const { placement } = Astro.props;
+
+const t = Astro.locals.t;
+const names = { auto: t('themeSelect.auto'), light: t('themeSelect.light'), dark: t('themeSelect.dark') };
+---
+
+<kz-theme-toggle class:list={[`kz-theme-toggle--${placement}`, 'print:hidden']} data-names={JSON.stringify(names)} data-label={t('themeSelect.accessibleLabel')}>
+	<button type="button" class="kz-theme-toggle" aria-live="polite">
+		<Icon name="sun" class="kz-theme-light" size="1.25rem" />
+		<Icon name="moon" class="kz-theme-dark" size="1.25rem" />
+		<Icon name="laptop" class="kz-theme-auto" size="1.25rem" />
+	</button>
+</kz-theme-toggle>
+
+{/* Inlined so the right icon shows on first paint. */}
+<script is:inline>
+	document.querySelectorAll('kz-theme-toggle').forEach((el) => {
+		el.dataset.pref = localStorage.getItem('starlight-theme') || 'auto';
+	});
+</script>
+
+<script>
+	type Pref = 'auto' | 'light' | 'dark';
+	const KEY = 'starlight-theme';
+	const system = (): 'light' | 'dark' => (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+	const load = (): Pref => {
+		const v = localStorage.getItem(KEY);
+		return v === 'light' || v === 'dark' ? v : 'auto';
+	};
+	// System -> the opposite of the system's scheme -> the system's scheme -> System.
+	const next = (pref: Pref): Pref => {
+		const sys = system();
+		const other = sys === 'light' ? 'dark' : 'light';
+		return pref === 'auto' ? other : pref === other ? sys : 'auto';
+	};
+
+	function apply(pref: Pref): void {
+		document.documentElement.dataset.theme = pref === 'auto' ? system() : pref;
+		localStorage.setItem(KEY, pref === 'auto' ? '' : pref);
+		document.querySelectorAll<HTMLElement>('kz-theme-toggle').forEach((el) => {
+			el.dataset.pref = pref;
+			const names = JSON.parse(el.dataset.names ?? '{}');
+			const label = `${el.dataset.label}: ${names[pref]}${pref === 'auto' ? ` (${names[system()]})` : ''}`;
+			const button = el.querySelector('button');
+			button?.setAttribute('title', label);
+			button?.setAttribute('aria-label', label);
+		});
+	}
+
+	matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => {
+		if (load() === 'auto') apply('auto');
+	});
+
+	class KzThemeToggle extends HTMLElement {
+		connectedCallback() {
+			apply(load());
+			this.querySelector('button')?.addEventListener('click', () => apply(next(load())));
+		}
+	}
+	customElements.define('kz-theme-toggle', KzThemeToggle);
+</script>
+
+<style>
+	kz-theme-toggle {
+		display: inline-flex;
+	}
+	.kz-theme-toggle {
+		display: inline-flex;
+		align-items: center;
+		padding: 0.25rem;
+		margin: -0.25rem;
+		border: 0;
+		background: none;
+		color: var(--sl-color-text-accent);
+		cursor: pointer;
+	}
+	.kz-theme-toggle:hover {
+		color: var(--sl-color-white);
+	}
+	.kz-theme-toggle :global(svg) {
+		display: none;
+	}
+	kz-theme-toggle[data-pref='light'] .kz-theme-toggle :global(.kz-theme-light),
+	kz-theme-toggle[data-pref='dark'] .kz-theme-toggle :global(.kz-theme-dark),
+	kz-theme-toggle:not([data-pref='light']):not([data-pref='dark']) .kz-theme-toggle :global(.kz-theme-auto) {
+		display: block;
+	}
+	/* The phone header: sized like Starlight's search icon button beside it. */
+	.kz-theme-toggle--search .kz-theme-toggle {
+		height: 2.5rem;
+		padding: 0 0.5rem;
+		margin: 0;
+		color: var(--sl-color-gray-1);
+	}
+	.kz-theme-toggle--search .kz-theme-toggle :global(svg) {
+		width: 1.35rem;
+		height: 1.35rem;
+	}
+	@media (min-width: 50rem) {
+		.kz-theme-toggle--search {
+			display: none;
+		}
+	}
+	@media (max-width: 49.99rem) {
+		.kz-theme-toggle--theme {
+			display: none;
+		}
+	}
+</style>

@@ -42,6 +42,12 @@ Do not add AI attribution. Commit messages have an imperative subject and a
 short, wrapped body. Build and browser tests run under `quiet light` after
 `quiet check` on the shared development machine.
 
+Theme: `ThemeToggle.astro` replaces Starlight's theme dropdown with one icon button that cycles
+System, Light and Dark (laptop, sun, moon). From System it first switches to the opposite of the
+system's scheme, so the first click always changes the page. It stores Starlight's own
+`starlight-theme` key, which ThemeProvider applies before paint. Like `TextSizeToggle.astro` it
+renders twice, at the header's end on desktop and beside search on a phone (`Search.astro`).
+
 Image zoom: on a desktop pointer, every content image opens in the modal, whole and fitted to
 the window: at its natural size when that enlarges it, shrunk when it is larger than the window,
 and scaled up when it is already shown 1:1 (by a whole factor with sharp pixels when 2x fits).

@@ -1,5 +1,5 @@
 ---
-import Default from '@astrojs/starlight/components/ThemeSelect.astro';
+import ThemeToggle from './ThemeToggle.astro';
 import { Icon } from '@astrojs/starlight/components';
 import TextSizeToggle from './TextSizeToggle.astro';
 import { MENU } from '../lib/blogSidebar.mjs';
@@ -32,7 +32,7 @@ rel={it.external ? 'noopener' : undefined}
 }
 </nav>
 <TextSizeToggle placement="theme" />
-<Default><slot /></Default>
+<ThemeToggle placement="theme" />
 
 <style>
 .kz-topnav {
