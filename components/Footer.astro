@@ -4,6 +4,7 @@ import LastUpdated from 'virtual:starlight/components/LastUpdated';
 import Pagination from 'virtual:starlight/components/Pagination';
 import config from 'virtual:starlight/user-config';
 import { Icon } from '@astrojs/starlight/components';
+import kronuz from 'virtual:kronuz/config';
 
 type FooterConfig = {
 	copyright?: string;
@@ -25,7 +26,7 @@ const defaults = {
 	],
 	showPayPal: true,
 };
-const options = { ...defaults, ...((Astro.locals as typeof Astro.locals & { kzFooter?: FooterConfig }).kzFooter ?? {}) };
+const options = { ...defaults, ...(kronuz.footer as FooterConfig) };
 const copyright = options.copyright ?? `© ${new Date().getFullYear()} Germán Méndez Bravo`;
 const hostedHref = config.editLink.baseUrl?.match(/^https:\/\/github\.com\/[^/]+\/[^/]+/)?.[0] ?? 'https://github.com';
 ---

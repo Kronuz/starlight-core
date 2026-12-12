@@ -1,0 +1,49 @@
+---
+// The byline of a page that is not a blog post, under its title: the published date, the last
+// update when later, and the author, in the same type as starlight-blog's post metadata
+// (which blog posts get from the plugin, so this component is never used for them).
+interface Props {
+	published: Date;
+	updated?: Date;
+	author?: string;
+}
+
+const { published, updated, author } = Astro.props;
+const showUpdated = updated !== undefined && updated.toISOString() !== published.toISOString();
+---
+
+<div class="byline not-content">
+	<div class="dates">
+		<time datetime={published.toISOString()}>{Astro.locals.t('starlightBlog.post.date', { date: published })}</time>
+		{
+			showUpdated && (
+				<span
+					class="byline-alt"
+					set:html={Astro.locals.t('starlightBlog.post.lastUpdate', { date: updated, isoDate: updated!.toISOString() })}
+				/>
+			)
+		}
+	</div>
+	{author && <div class="author">{author}</div>}
+</div>
+
+<style>
+	.byline {
+		flex: 1 0 100%;
+		display: flex;
+		flex-direction: column;
+		gap: 0.25rem;
+		margin-top: 0.75rem;
+	}
+	.dates {
+		font-size: var(--sl-text-sm);
+	}
+	.byline-alt {
+		color: var(--sl-color-gray-3);
+	}
+	.author {
+		font-size: var(--sl-text-base);
+		font-weight: 600;
+		line-height: var(--sl-line-height-headings);
+	}
+</style>

@@ -7,7 +7,7 @@
 //
 // They are for the author, not readers: always shown under `npm run dev`, and in production only
 // in a browser that opted in by visiting any page with `?editor=on` (`?editor=off` opts out).
-// starlightRouteData.ts keeps that flag in localStorage and sets html[data-editor] before paint.
+// lib/routeData.mjs keeps that flag in localStorage and sets html[data-editor] before paint.
 import { Icon } from "@astrojs/starlight/components";
 
 const route = Astro.locals.starlightRoute;

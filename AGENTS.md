@@ -4,18 +4,27 @@ This public package owns the common Astro and Starlight implementation for
 `Kronuz.github.io`, `gmendezb-pages`, Xapiand docs, and Detent docs. Site
 repositories own content, navigation, branding, and deployment configuration.
 
-The blogs use `styles/blog.css`; the docs use `styles/docs.css`. The docs sites render
-the package's `Docs*` components (site title, page title, social icons, sidebar, pager,
-theme select, and Markdown content) and `OSDetect.astro`. Each keeps only its own
-`Head.astro`, and sets its header pill and build badge through `Astro.locals.kzHeader`. All four sites
-load `styles/footer.css` and render `components/Footer.astro`. The footer keeps
-the public blog's centered copyright and social layout, with the GitHub hosting
-credit. It derives the credit's repository link from Starlight's edit-link
-base URL. A site can override copyright or social links through
-`Astro.locals.kzFooter`, and turn on the anonymous page-view notice with its
-`statsNotice` flag. Reading controls and Markdown plugins live once in
-this package. A change to a shared control is tested in all four sites before
-the package revision is updated there.
+Each site's `astro.config.mjs` adds one Starlight plugin list and one Markdown setup:
+`kronuzBlog()` with `blogMarkdown` (`lib/kronuzBlog.mjs`) for the blogs, `kronuzDocs()` with
+`docsMarkdown` (`lib/kronuzDocs.mjs`) for the docs. The plugin registers the package's
+components, CSS, Expressive Code setup, and route middleware (`lib/routeData.mjs`); a blog's
+also registers starlight-blog (passed in by the site), the shared pages under `routes/`, and the
+menu from `lib/blogSidebar.mjs`. A blog's `src/content.config.ts` uses `blogCollections()`
+from `lib/content.mjs`. A site's own `components` entries win over the package's.
+
+Site settings reach the components as `virtual:kronuz/config` (`lib/kronuzSite.mjs`): the
+Discussions backend and key, the footer (`Footer.astro`: copyright, social links, PayPal, the
+anonymous page-view notice), the docs header pill and build badge (`DocsSocialIcons.astro`),
+and the blog's post counts. `Head.astro` renders the page-view beacon on all four sites.
+
+A site keeps only its content, branding (`SiteTitle`, the public blog's `SocialIcons`, the
+home page hero), redirects, `head` tags, and deployment. Markdown, reading controls, code and
+diagram rendering, and the page chrome live once in this package. A shared change is tested in
+all four sites, by before/after builds compared page by page, before the package revision is
+updated there.
+
+`scripts/build-icons.mjs` renders a site's icons from its `src/assets/logo.svg` (each site's
+`npm run icons`); `scripts/build-themes.mjs` regenerates `styles/themes.mjs`.
 
 Public commits use `Germán Méndez Bravo <german.mb@gmail.com>` on `main`.
 Do not add AI attribution. Commit messages have an imperative subject and a

@@ -1,19 +1,20 @@
 ---
 // Docs override of Starlight's SocialIcons: the configured social links, then an optional
 // pill naming what the docs describe (a release or a commit) and an optional live GitHub
-// Actions badge. A site sets both through `Astro.locals.kzHeader` in its route data:
+// Actions badge. A site sets both through kronuzDocs()'s `header` option:
 //   pill:  { label, title, href }
 //   badge: { workflow, branch, title }   (a workflow file in the site's repository)
 // The repository comes from Starlight's edit-link base URL, as in Footer.astro.
 import Default from '@astrojs/starlight/components/SocialIcons.astro';
 import config from 'virtual:starlight/user-config';
+import kronuz from 'virtual:kronuz/config';
 
 type HeaderConfig = {
 	pill?: { label: string; title: string; href: string };
 	badge?: { workflow: string; branch: string; title: string };
 };
 
-const { pill, badge } = (Astro.locals as typeof Astro.locals & { kzHeader?: HeaderConfig }).kzHeader ?? {};
+const { pill, badge } = kronuz.header as HeaderConfig;
 const repo = config.editLink.baseUrl?.match(/^https:\/\/github\.com\/[^/]+\/[^/]+/)?.[0];
 const workflow = badge && repo ? `${repo}/actions/workflows/${badge.workflow}` : undefined;
 ---
