@@ -1476,7 +1476,7 @@ starlight-toc a[href='#_top'] {
 	background-color: #689137;
 	color: #fff;
 	box-shadow: inset 0 3px 10px rgba(0, 0, 0, 0.4);
-	margin: 3.5rem 0;
+	margin: 4.5rem 0;
 	padding: 2rem 0;
 	width: 100vw;
 	margin-left: calc(50% - 50vw);
@@ -1519,6 +1519,8 @@ starlight-toc a[href='#_top'] {
 
 @media (max-width: 50rem) {
 	.kz-qs-inner { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+	/* Stacked on a phone: the terminal sits under the heading, hanging just past the bar. */
+	.kz-os-panel .expressive-code { margin: 0 0 -2.5rem; }
 	.kz-intro { font-size: 2.2rem; }
 	.kz-lede { font-size: 1.35rem; }
 }
