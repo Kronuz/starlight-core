@@ -9,10 +9,10 @@
  * and Starlight's middleware ordering means a user route middleware can't
  * reliably run after it. So here, after it has already run, we merge:
  *   - outside the blog: the authoritative menu (Blog, Projects, About);
- *   - inside the blog: the authoritative menu with its global "Blog" link
- *     dropped, because the blog's own "All posts" (relabeled "Blog", kept
- *     current for the whole section) stands in for it, followed by Recent posts
- *     and Tags. The single-author Authors group is dropped.
+ *   - inside the blog: the authoritative menu with the blog's own "All posts"
+ *     (relabeled "Blog", kept current for the whole section) in the global
+ *     "Blog" link's place, then the blog's groups (Featured, Series, Recent
+ *     posts, Tags). The single-author Authors group is dropped.
  * A single global RSS link is then appended last on every page (replacing
  * starlight-blog's own RSS entry, which we drop to avoid a duplicate). Only the link
  * to this page keeps the filled current highlight; other current links are its
@@ -61,9 +61,6 @@ function blogPostNav(entries) {
 let menu = buildSidebar(pathname);
 let extras = [];
 if (onBlog) {
-  // Drop the global "Blog" link; the blog's own "All posts" takes its place,
-  // relabeled "Blog" and lit for the whole blog section.
-  menu = menu.filter((e) => !isBlogRoot(e));
   // "Recent posts" is capped at RECENT_POST_COUNT; if there are more posts, append a
   // "View more" link that jumps to the /blog/ page continuing right after the recent list
   // (page floor(RECENT / POST) + 1 — no overlap, since RECENT is a multiple of POST).
@@ -135,6 +132,11 @@ if (onBlog) {
       else extras.unshift(seriesGroup);
     }
   }
+  // The blog's own "Blog" link takes the global one's place, so the menu keeps its order;
+  // the blog's groups follow the menu.
+  const blogLink = extras.find(isBlogRoot);
+  menu = menu.flatMap((e) => (isBlogRoot(e) ? (blogLink ? [blogLink] : [e]) : [e]));
+  extras = extras.filter((e) => e !== blogLink);
 } else if (onProjects) {
   // Expand the "Projects" entry in place: keep it as the (current) section link, then list
   // the featured + active projects right under it, the current one lit. Mirrors how the
